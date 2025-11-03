@@ -1,4 +1,3 @@
-import java.util.*;
 /*
  * @Description:
  * ## 字符串相乘
@@ -15,18 +14,18 @@ import java.util.*;
  *
  */
 
-class Solution {
+class Solution12 {
     public String multiply(String num1, String num2) {
         if (num1.equals("0") | num2.equals("0")) {
             return "0";
         }
-        String ans = "0"
+        String ans = "0";
         int m = num1.length(), n = num2.length();
         for (int i = n - 1; i >= 0; i--) {
             StringBuffer curr = new StringBuffer();
             int add = 0;
-            for (int j = n - 1; j > i; j--) {
-                curr.append(0);
+            for (int k = 0; k < n - 1 - i; k++) {
+                curr.append('0');
             }
             int y = num2.charAt(i) - '0';
             for (int j = m - 1; j >= 0; j--) {
@@ -36,9 +35,9 @@ class Solution {
                 add = product / 10;
             }
             if (add != 0) {
-                curr.append(add % 10);
+                curr.append(add);
             }
-            ans == addStrings(ans, curr.reverse().toString());
+            ans = addStrings(ans, curr.reverse().toString());
         }
         return ans;
     }
